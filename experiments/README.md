@@ -2,14 +2,14 @@
 
 [Download AHC_Revision_Experiments.zip](https://github.com/tianbochen1/AHC/raw/refs/heads/main/experiments/AHC_Revision_Experiments.zip)
 
-SHA-256 `bc0e1c3f066d58bb54a98fb5ef14caced5db1a81fde5d40d3f2280ffb355b8b8`
+SHA-256 `57855c31a76a8c0fe3b4a55bfff8411774fb733968d0043608ef05a8ed240d54`
 
 This archive accompanies *Asymmetric-Huber Cross-Periodogram and Coherence for Multivariate Time Series Clustering* by Tianbo Chen, Ruidi Zhang, Xinyuan Song and Hanbing Zhu.
 
 | Directory | Analysis | Manuscript |
 | --- | --- | --- |
 | `appendix_B` | Mean coherence on a common frequency grid, the 49-level surface, Monte Carlo uncertainty and pointwise inference | Section 5.1, Figures 2, 3, B.1 and B.2, Table B.1 |
-| `appendix_C` | Clustering with a shared or independent latent state, sensitivity to the level grid and clipping threshold | Section 5.2.3 and Tables C.1 and C.2 |
+| `appendix_C` | Adjusted Rand indices for clustering under shared and independent states, by level grid and clipping threshold | Section 5.2.3 and Tables C.1 and C.2 |
 | `appendix_D` | Matched contamination experiments, errors by level and re-estimation of scale | Section 5.3, Figures 6 and 7, Tables 2, D.1 and D.2 |
 | `sector_profiles` | Dependence between stock returns and changes in log volume by sector | Section 6.2 and Figure 9 |
 
