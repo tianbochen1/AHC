@@ -2,7 +2,7 @@
 
 [Download AHC_Revision_Experiments.zip](https://github.com/tianbochen1/AHC/raw/refs/heads/main/experiments/AHC_Revision_Experiments.zip)
 
-SHA-256 `55cbfae6858087e7d52c458a67fd5260b6ad176a7cfc34438323bfb288a4724f`
+SHA-256 `bc0e1c3f066d58bb54a98fb5ef14caced5db1a81fde5d40d3f2280ffb355b8b8`
 
 This archive accompanies *Asymmetric-Huber Cross-Periodogram and Coherence for Multivariate Time Series Clustering* by Tianbo Chen, Ruidi Zhang, Xinyuan Song and Hanbing Zhu.
 
@@ -17,7 +17,7 @@ The archive covers the additional analyses and the recalculated contamination st
 
 ## Check the supplied results
 
-Use Python 3.12 and run these commands from the extracted directory. The checker verifies the saved curves, calibration results, adjusted Rand indices, paired contrasts, contamination summaries and sector statistics. It uses the supplied numerical files and does not require a compiler, R or an internet connection once the dependencies are installed.
+Use Python 3.12 and run these commands from the extracted directory. The checker verifies the file hashes in `reference.sha256`, then checks the saved curves, calibration results, adjusted Rand indices, paired contrasts, contamination summaries and sector statistics. It reads only the supplied reference files. After installation this step needs no compiler, R or network access. To check new computations against the tables, use the commands in the individual directories.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -26,6 +26,20 @@ python check_results.py
 
 ## Reproduce the analyses
 
-Each directory has a README with commands for that analysis. Run the commands from the directory indicated there. A C++17 compiler such as g++ is required to fit the regressions. The Python interface compiles the numerical routines when first used. Base R is used to draw Figures 2, B.1, B.2 and 9. Ghostscript is optional for font embedding. Run the simulations in a working copy if you wish to keep the supplied results unchanged.
+Each directory has a README with commands for that analysis. Run the commands from the directory indicated there. A C++17 compiler such as g++ is required to fit the regressions. The Python interface compiles the numerical routines when first used. Base R is used to draw Figures 2, B.1, B.2 and 9. Ghostscript is optional for font embedding. Keep the extracted directory structure intact. New numerical output goes to a separate `replication/` directory for each analysis. The checks compare this output with the supplied files without changing them.
 
-For the sector analysis, obtain [S&P 500 stock data by Cam Nugent](https://www.kaggle.com/datasets/camnugent/sandp500) and pass the downloaded ZIP or the file `all_stocks_5yr.csv` to the program. The archive contains the ticker list, sector labels and summary curves. The figure can be drawn from these summaries without downloading the daily observations.
+For the sector analysis, obtain [S&P 500 stock data by Cam Nugent](https://www.kaggle.com/datasets/camnugent/sandp500) and pass the downloaded ZIP or the file `all_stocks_5yr.csv` to the program. The archive contains the ticker list, fixed retrospective sector labels and summary curves. The figure can be drawn from these summaries without downloading the daily observations.
+
+## Numerical checks
+
+We tested the regression routines on x86-64 Linux with Python 3.12.16, g++ 14.2.0 and the package versions in `requirements.txt`. To compare two builds and check selected fits against a separate linear program, run the following command from the package root.
+
+```sh
+python check_numerics.py
+```
+
+At a quarter cycle per observation, the trigonometric regression has only four distinct design rows. Several coefficient vectors can give the same minimum quantile loss. A change in floating-point summation order can then affect which fit the solver returns. For QC in Appendices C and D, the solver fixes the order of the partial sums and uses explicit fused multiply-add operations in the pivot calculations. The file `qc_grid.csv` gives only the double-precision design values cos(2πk/n) and sin(2πk/n) for k from 0 to n−1 at n = 200 and 1000. The loader verifies them against these formulas.
+
+The default build uses `-march=native`. Set the environment variable `AHC_BUILD=portable` before running the simulation commands to omit that flag. Each build has its own compiled library. The numerical check compares coefficients at selected frequencies in a common-state record and a contaminated record. It also compares each fitted loss with the optimum of the dual linear program. Agreement in these tests does not imply uniqueness of the fit or identical coefficients on every system.
+
+For squared coherence, a zero marginal spectral estimate gives zero for that pair, level and frequency, as in Section 5.2.1. Negative marginal estimates and nonfinite spectral values raise an error.
