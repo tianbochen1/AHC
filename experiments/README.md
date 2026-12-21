@@ -2,7 +2,7 @@
 
 [Download AHC_Revision_Experiments.zip](https://github.com/tianbochen1/AHC/raw/refs/heads/main/experiments/AHC_Revision_Experiments.zip)
 
-SHA-256 `57855c31a76a8c0fe3b4a55bfff8411774fb733968d0043608ef05a8ed240d54`
+SHA-256 `1852249f303caf847ee9693f682187fbd5e19ee946f00e72630c0a6fc30ac8b0`
 
 This archive accompanies *Asymmetric-Huber Cross-Periodogram and Coherence for Multivariate Time Series Clustering* by Tianbo Chen, Ruidi Zhang, Xinyuan Song and Hanbing Zhu.
 
@@ -13,7 +13,7 @@ This archive accompanies *Asymmetric-Huber Cross-Periodogram and Coherence for M
 | `appendix_D` | Matched contamination experiments, errors by level and re-estimation of scale | Section 5.3, Figures 6 and 7, Tables 2, D.1 and D.2 |
 | `sector_profiles` | Dependence between stock returns and changes in log volume by sector | Section 6.2 and Figure 9 |
 
-The archive covers the additional analyses and the recalculated contamination study. The original clustering tasks in Table 1 and the firm partitions in Tables 3 and 4 are outside its scope.
+The archive covers the additional analyses and the contamination study. The original clustering tasks in Table 1 and the firm partitions in Tables 3 and 4 are outside its scope.
 
 ## Check the supplied results
 
